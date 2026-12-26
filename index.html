@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tetris</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <div class="plateau">
+      <canvas id="jeu" width="300" height="600" aria-label="Plateau de jeu"></canvas>
+      <div id="message" class="message" role="status">
+        <strong id="message-titre">Tetris</strong>
+        <button id="bouton">Jouer</button>
+      </div>
+    </div>
+    <aside>
+      <h1>Tetris</h1>
+      <dl>
+        <dt>Score</dt><dd id="score">0</dd>
+        <dt>Lignes</dt><dd id="lignes">0</dd>
+        <dt>Niveau</dt><dd id="niveau">1</dd>
+      </dl>
+      <h2>Suivante</h2>
+      <canvas id="suivante" width="120" height="80" aria-label="Pièce suivante"></canvas>
+      <ul>
+        <li><kbd>←</kbd> <kbd>→</kbd> déplacer</li>
+        <li><kbd>↑</kbd> tourner</li>
+        <li><kbd>↓</kbd> descendre</li>
+        <li><kbd>Espace</kbd> lâcher</li>
+        <li><kbd>P</kbd> pause</li>
+      </ul>
+    </aside>
+  </main>
+  <script src="tetris.js"></script>
+</body>
+</html>
