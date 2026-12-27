@@ -167,13 +167,48 @@ const TOUCHES = {
   Space: lacher,
 };
 
+function jouerTouche(code) {
+  if (etat !== 'jeu') return;
+  TOUCHES[code]();
+  afficher();
+}
+
 document.addEventListener('keydown', (evenement) => {
   if (evenement.key.toLowerCase() === 'p' && !evenement.repeat) basculerPause();
   if (etat !== 'jeu' || !TOUCHES[evenement.code]) return;
   evenement.preventDefault(); // évite de faire défiler la page
   if (evenement.repeat && ['Space', 'ArrowUp'].includes(evenement.code)) return;
-  TOUCHES[evenement.code]();
-  afficher();
+  jouerTouche(evenement.code);
+});
+
+// --- Boutons tactiles ---
+// Chaque bouton joue la touche du clavier indiquée dans data-touche
+let repetition; // minuterie active tant qu'on garde le doigt appuyé
+
+function arreterRepetition() {
+  clearTimeout(repetition);
+}
+
+function repeter(code) {
+  jouerTouche(code);
+  repetition = setTimeout(() => repeter(code), 60);
+}
+
+document.querySelectorAll('.tactile button').forEach((bouton) => {
+  const code = bouton.dataset.touche;
+  bouton.addEventListener('pointerdown', () => {
+    arreterRepetition();
+    if (code === 'KeyP') return basculerPause();
+    jouerTouche(code);
+    if (['ArrowLeft', 'ArrowRight', 'ArrowDown'].includes(code)) {
+      repetition = setTimeout(() => repeter(code), 250);
+    }
+  });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach((nom) => {
+    bouton.addEventListener(nom, arreterRepetition);
+  });
+  // Évite le menu qui s'ouvre après un appui long
+  bouton.addEventListener('contextmenu', (evenement) => evenement.preventDefault());
 });
 
 element('bouton').addEventListener('click', () => {
