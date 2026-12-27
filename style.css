@@ -50,3 +50,60 @@ dd { font-size: 24px; font-weight: 600; margin-bottom: 12px; font-variant-numeri
 #suivante { display: block; margin: 8px 0 20px; }
 ul { list-style: none; padding: 0; font-size: 14px; line-height: 2; }
 kbd { padding: 2px 7px; border-radius: 4px; background: #2a2e3d; font: inherit; }
+
+/* --- Téléphones et tablettes --- */
+.tactile { display: none; }
+
+@media (pointer: coarse), (max-width: 600px) {
+  body { padding: 10px; }
+  main { flex-direction: column; flex-wrap: nowrap; align-items: center; gap: 12px; }
+
+  /* Le plateau rétrécit pour laisser la place aux boutons */
+  .plateau {
+    height: clamp(260px, 100dvh - 246px, 600px);
+    width: auto;
+    aspect-ratio: 1 / 2;
+  }
+  #jeu { width: 100%; height: 100%; }
+
+  /* Score et pièce suivante au-dessus du plateau */
+  aside { order: -1; width: 300px; display: flex; justify-content: space-between; align-items: center; }
+  aside h1, aside h2, aside ul { display: none; }
+  dl { display: grid; grid-template-rows: auto auto; grid-auto-flow: column; column-gap: 22px; }
+  dd { margin: 0; font-size: 20px; }
+  #suivante { width: 72px; height: 48px; margin: 0; }
+
+  /* Boutons ronds et sobres, inspirés de l'iPhone */
+  .tactile { display: grid; grid-template-columns: repeat(3, 64px); justify-content: space-between; gap: 12px; width: 260px; }
+  .tactile button {
+    display: grid;
+    place-items: center;
+    width: 64px;
+    height: 64px;
+    padding: 0;
+    border-radius: 50%;
+    background: #2c2c2e;
+    color: #fff;
+    transition: background 0.25s, transform 0.15s;
+    touch-action: manipulation; /* pas de zoom quand on tape vite */
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .tactile .principal { background: #0a84ff; }
+
+  /* Le bouton s'éclaircit et rétrécit un peu quand on appuie */
+  .tactile button:active { background: #636366; transform: scale(0.94); transition: none; }
+  .tactile .principal:active { background: #64b0ff; }
+
+  .tactile svg {
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}

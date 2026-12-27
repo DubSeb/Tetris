@@ -14,6 +14,8 @@ Ouvrez `index.html` dans un navigateur.
 | Espace | Lâcher |
 | P | Pause |
 
+Sur téléphone, des boutons s'affichent sous le plateau.
+
 ## Fichiers
 
 - `index.html` : la page
