@@ -55,7 +55,13 @@ kbd { padding: 2px 7px; border-radius: 4px; background: #2a2e3d; font: inherit; 
 .tactile { display: none; }
 
 @media (pointer: coarse), (max-width: 600px) {
-  body { padding: 10px; }
+  body {
+    padding: 10px;
+    /* Sur iPhone, un appui long sélectionnerait le texte de la page */
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+  }
   main { flex-direction: column; flex-wrap: nowrap; align-items: center; gap: 12px; }
 
   /* Le plateau rétrécit pour laisser la place aux boutons */
@@ -86,9 +92,6 @@ kbd { padding: 2px 7px; border-radius: 4px; background: #2a2e3d; font: inherit; 
     color: #fff;
     transition: background 0.25s, transform 0.15s;
     touch-action: manipulation; /* pas de zoom quand on tape vite */
-    user-select: none;
-    -webkit-user-select: none;
-    -webkit-touch-callout: none;
     -webkit-tap-highlight-color: transparent;
   }
   .tactile .principal { background: #0a84ff; }
