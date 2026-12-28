@@ -106,11 +106,21 @@ function dessinerPiece(ctx, p, x, y, taille) {
   }));
 }
 
+// Montre en transparence où la pièce va tomber
+function dessinerFantome() {
+  let y = piece.y;
+  while (estPossible(piece.forme, piece.x, y + 1)) y++;
+  dessin.globalAlpha = 0.3; // 0 = invisible, 1 = opaque
+  dessinerPiece(dessin, piece, piece.x, y, CASE);
+  dessin.globalAlpha = 1;
+}
+
 function afficher() {
   dessin.clearRect(0, 0, COLONNES * CASE, RANGEES * CASE);
   grille.forEach((rangee, y) => rangee.forEach((couleur, x) => {
     if (couleur) dessinerCase(dessin, x, y, CASE, couleur);
   }));
+  dessinerFantome(); // avant la pièce, pour rester derrière elle
   dessinerPiece(dessin, piece, piece.x, piece.y, CASE);
 
   dessinSuivante.clearRect(0, 0, 120, 80);
